@@ -1,6 +1,29 @@
+import { useEffect } from 'react';
 import { publicContact } from '../lib/publicContact.js';
 
 export default function PrivacyPolicy() {
+  useEffect(() => {
+    let frameId;
+
+    const scrollToHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id) return;
+
+      window.cancelAnimationFrame(frameId);
+      frameId = window.requestAnimationFrame(() => {
+        document.getElementById(id)?.scrollIntoView({ block: 'start' });
+      });
+    };
+
+    scrollToHash();
+    window.addEventListener('hashchange', scrollToHash);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener('hashchange', scrollToHash);
+    };
+  }, []);
+
   const sections = [
     {
       title: 'Information we collect',
@@ -73,6 +96,58 @@ export default function PrivacyPolicy() {
               <p className="mt-3 text-[13px] leading-[1.85] text-[#5b677f] sm:text-[14px]">{section.body}</p>
             </section>
           ))}
+        </div>
+      </section>
+
+      <section id="driver-app" className="scroll-mt-28 px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[var(--content-wide-max)] rounded-[24px] border border-[#dbe6fb] bg-white p-5 shadow-[0_14px_36px_rgba(15,23,42,.05)] sm:p-8 lg:p-10">
+          <div className="max-w-4xl">
+            <h2 className="text-[24px] font-bold leading-tight text-[#081837] sm:text-[28px]">EasyLane Driver App</h2>
+            <p className="mt-4 text-[14px] leading-[1.85] text-[#5b677f] sm:text-[15px]">
+              This section explains what the EasyLane Driver App collects, why, and how a driver can ask for their data to be deleted. The app is used by drivers working with Easy Cargo Solutions Private Limited and its transport partners. Driver accounts are created by EasyLane or the driver&apos;s transport company; drivers cannot sign up inside the app.
+            </p>
+
+            <div className="mt-8">
+              <h3 className="text-[18px] font-bold leading-[1.3] text-[#081837]">What We Collect and Why</h3>
+              <ul className="mt-4 list-disc space-y-4 pl-5 text-[14px] leading-[1.8] text-[#5b677f] sm:text-[15px]">
+                <li><strong className="text-[#081837]">Location (including in the background):</strong> From the time a driver accepts a trip until the trip is completed or cancelled, the app sends the phone&apos;s location to our servers, even when the app is closed or the screen is off. We use it to show the vehicle on the trip map, update the trip status when the driver reaches pickup or drop, and share the live location with the customer and operations team for that trip. Location tracking stops when the trip ends.</li>
+                <li><strong className="text-[#081837]">Name and mobile number:</strong> To log in with a one-time PIN (OTP) and to identify the driver on trips.</li>
+                <li><strong className="text-[#081837]">Photos:</strong> Proof-of-delivery (POD) photos and incident photos that the driver takes with the camera or picks from the gallery during a trip.</li>
+                <li><strong className="text-[#081837]">Documents:</strong> Driving licence, Aadhaar and vehicle RC/fitness documents that the driver uploads to their profile, so we can verify the driver and vehicle.</li>
+                <li><strong className="text-[#081837]">Trip remarks:</strong> Notes the driver types about a trip or an incident.</li>
+                <li><strong className="text-[#081837]">Device information:</strong> A notification token, so we can send trip alerts to the driver&apos;s phone.</li>
+              </ul>
+            </div>
+
+            <div className="mt-8">
+              <h3 className="text-[18px] font-bold leading-[1.3] text-[#081837]">Who We Share It With</h3>
+              <ul className="mt-4 list-disc space-y-3 pl-5 text-[14px] leading-[1.8] text-[#5b677f] sm:text-[15px]">
+                <li>The driver&apos;s live location, trip status and POD are visible to EasyLane&apos;s operations team and to the customer of that trip.</li>
+                <li>We use Google to run maps and push notifications in the app. Google processes this data only to provide these services to us.</li>
+                <li>We do not use driver data for advertising.</li>
+              </ul>
+            </div>
+
+            <div className="mt-8">
+              <h3 className="text-[18px] font-bold leading-[1.3] text-[#081837]">How Long We Keep It</h3>
+              <ul className="mt-4 list-disc space-y-3 pl-5 text-[14px] leading-[1.8] text-[#5b677f] sm:text-[15px]">
+                <li>Trip records, location history and POD are kept for as long as needed for delivery records, billing, and legal or tax requirements.</li>
+                <li>Profile details and documents are kept while the driver&apos;s account is active.</li>
+              </ul>
+            </div>
+
+            <section id="driver-data-deletion" className="scroll-mt-28 mt-8">
+              <h3 className="text-[18px] font-bold leading-[1.3] text-[#081837]">How to Delete Your Data</h3>
+              <ol className="mt-4 list-decimal space-y-3 pl-5 text-[14px] leading-[1.8] text-[#5b677f] sm:text-[15px]">
+                <li>Send an email to <a className="font-semibold text-[#1260ff] underline underline-offset-2 hover:text-[#084bcc] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1260ff]" href="mailto:info@easylane.co.in?subject=Delete%20my%20Easylane%20Driver%20data">info@easylane.co.in</a> with the subject &quot;Delete my Easylane Driver data&quot;.</li>
+                <li>Include your registered mobile number and your full name.</li>
+                <li>We will confirm your identity and delete your account, profile details, uploaded documents and location history within 30 days, and reply to tell you when it&apos;s done.</li>
+              </ol>
+              <p className="mt-4 text-[14px] leading-[1.8] text-[#5b677f] sm:text-[15px]">
+                Some trip records (for example, a completed delivery and its POD) may be kept for longer when we are required by law or for billing. We will tell you if any data is kept and why.
+              </p>
+            </section>
+          </div>
         </div>
       </section>
     </main>
