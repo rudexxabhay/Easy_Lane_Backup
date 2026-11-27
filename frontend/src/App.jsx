@@ -29,6 +29,8 @@ import Company from './pages/Company.jsx';
 import Pricing from './pages/Pricing.jsx';
 import Careers from './pages/Careers.jsx';
 import PrivacyPolicy from './pages/PrivacyPolicy.jsx';
+import UnderDevelopment from './components/UnderDevelopment.jsx';
+import { shouldShowMaintenancePage } from './config/maintenanceMode.js';
 const AdminLogin = lazy(() => import('./pages/AdminLogin.jsx'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard.jsx'));
 
@@ -69,6 +71,9 @@ function App() {
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
   }, [path]);
+
+  // Decide before rendering any public page, avoiding a flash of the old site.
+  if (shouldShowMaintenancePage(path)) return <UnderDevelopment />;
 
   if (path === '/admin/login') return <RouteErrorBoundary key={path}><Suspense fallback={null}><AdminLogin /></Suspense></RouteErrorBoundary>;
   if (path === '/admin' || path.startsWith('/admin/')) return <RouteErrorBoundary key={path}><Suspense fallback={null}><AdminDashboard /></Suspense></RouteErrorBoundary>;
